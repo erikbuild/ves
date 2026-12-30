@@ -1,0 +1,75 @@
+/* Small front-panel replica, with a live digit and switch bank. */
+#board {
+  position: relative; display: flex; flex-direction: column; justify-content: space-evenly;
+  flex: 1; min-height: 256px; padding: 8px 5.5%; gap: 9px;
+  background: linear-gradient(115deg, #117052, #086043 50%, #095842);
+  border: 2px solid #103e30; border-radius: 6px;
+  box-shadow: inset 1px 1px #5fa789, inset -1px -2px #003320, 1px 2px #fff9;
+  isolation: isolate; container-type: inline-size;
+}
+#board::before, .traces { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: -1 }
+#board::before { content: ""; opacity: .26; background: repeating-linear-gradient(35deg, transparent 0 2px,#053e301c 2px 3px), repeating-linear-gradient(125deg,transparent 0 2px, #85c87929 2px 3px) }
+.hole { position: absolute; width: 12px; height: 12px; border-radius: 50%; background: radial-gradient(#24272a 0 34%,#b39a58 39%,#fff0a6 58%,#ad8e40 63%, #433216 70%); box-shadow: 0 1px 2px #06291e }
+.hole:nth-of-type(1) { top: 8px; left: 8px }
+.hole:nth-of-type(2) { top: 8px; right: 8px }
+.hole:nth-of-type(3) { bottom: 8px; left: 8px }
+.hole:nth-of-type(4) { bottom: 8px; right: 8px }
+.board-top { display: flex; align-items: center; justify-content: space-around; gap: 7px; margin: 3px 0 0 }
+.brand { color: #f3f6e6; display: flex; align-items: center; flex-direction: column; text-shadow: 0 1px #203d34 }
+.brand strong { font: italic 900 clamp(23px,10cqw,34px)/1.08 Arial, sans-serif; letter-spacing: -1.7px }
+.brand strong span { font-size: .83em; margin-left: 2px }
+.brand > span { font: bold clamp(9px,3.9cqw,12px)/1.1 "Courier New",monospace; letter-spacing: .9px; border-top: 1px solid; padding-top: 3px; margin-top: 2px }
+#display {
+  display: flex; padding: 6px 7px; background: #180f11; border: 3px solid #191a1c; border-top-color: #393a3b;
+  width: 52%; max-width: 168px; border-radius: 3px; gap: 4.5%;
+  box-shadow: 0 1px 0 1px #0b100f, 1px 3px 3px #002816c9, 0 -1px 0 #cad2c080, inset 0 1px 4px black;
+}
+#display svg { width: 22%; transform: skewX(-5deg) }
+#display path { fill: #36181b }
+#display path.on { fill: #ff4136; filter: drop-shadow(0 0 2px #fa1818a6) }
+#bank, #buttons { display: grid; grid-template-columns: repeat(8,1fr); align-items: center }
+#bank button, #buttons button {
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  color: #fffdec; line-height: 1; font: bold clamp(10px,4cqw,13px)/1.05 "Courier New",monospace;
+  letter-spacing: .2px; text-shadow: 0 1px #13372c; gap: 7px; padding: 3px 0
+}
+#board button:focus-visible { outline-offset: 1px; outline-color: white }
+.indicator {
+  width: 13px; height: 13px; background: radial-gradient(circle at 35% 30%, #7c9988, #27443a 40%,#1c2f29 69%, #4a6953 75%);
+  border-radius: 50%; border: 1px solid #162e21; box-shadow: 0 1px #b4cba177,0 -1px 2px #10241999
+}
+.indicator.lit {
+  border-color: #24480e; background: radial-gradient(circle at 35% 30%,#fcffd8, #a8ff43 28%, #57ec05 62%, #20ae02 73%);
+  box-shadow: 0 0 3px 1px #71fa1e7a,0 0 10px #5cff0eb3;
+}
+.slide {
+  display: flex; flex-direction: column-reverse; align-items: center; justify-content: flex-start;
+  width: clamp(19px,8cqw,25px); height: clamp(40px,16cqw,53px); padding: 3px;
+  background: linear-gradient(90deg,#999d96,#eee 30%,#b6bab8 80%,#878f88);
+  box-shadow: inset 1px 1px #e7e8d9, inset -1px -1px #696c68,0 1px 0 1px #0a3625,1px 2px 3px #01180eb3;
+  border-radius: 1px; position: relative;
+}
+.slide::before { content: ""; position: absolute; inset: 3px; background: #191b1d; border-bottom: 1px solid white; box-shadow: inset 1px 2px 2px #000 }
+.slide::after {
+  content: ""; z-index: 1; width: calc(100% + 2px); height: 53%; border: 1px solid #090909;
+  border-radius: 1px; background: linear-gradient(#595b5b,#393b3b 23%,#232323 24% 29%,#b4b6b2 30% 43%,#101010 44% 57%,#505050 58% 64%,#222 65% 72%,#494949 73% 78%,#232527 79% 90%,#0f0f0f 91%);
+  box-shadow: inset 1px 1px #797b79, inset -1px 0 #161616, 1px 2px 2px #000a; transition: transform 55ms;
+}
+#bank [aria-checked=true] .slide { flex-direction: column }
+#bank button:not(:disabled):hover .slide::after { filter: brightness(1.4) }
+#buttons { grid-template-columns: repeat(4,1fr); margin: 0 4px }
+#buttons button { gap: 5px }
+.keycap {
+  display: grid; place-items: center; width: clamp(34px,13.8cqw,45px); aspect-ratio: 1;
+  background: radial-gradient(circle at 12% 12%, #484b47 0 4%, transparent 5%),
+    radial-gradient(circle at 88% 12%, #484b47 0 4%, transparent 5%),
+    radial-gradient(circle at 12% 88%, #484b47 0 4%, transparent 5%),
+    radial-gradient(circle at 88% 88%, #484b47 0 4%, transparent 5%),
+    linear-gradient(135deg,#fafae8,#989f99);
+  box-shadow: inset 1px 1px #fff, inset -1px -1px #717571,0 0 0 2px #182a23,1px 3px 3px #132720;
+  border-radius: 3px;
+}
+.keycap b { font: 700 19px/1 Arial, sans-serif; color: #f2f3ed; display: grid; place-items: center; width: 75%; aspect-ratio: 1; border-radius: 50%; border: 1px solid #000; background: linear-gradient(#555a5a, #262727 65%); box-shadow: inset 1px 1px #858887, 0 2px 0 #030605,0 2px 4px black; text-shadow: 1px 1px black }
+#buttons button:not(:disabled):hover b { background: #575e5e }
+#buttons button:is(:active,.down):not(:disabled) b { box-shadow: inset 0 2px 4px black; transform: translateY(2px) }
+#board button:disabled { opacity: .57; cursor: default }

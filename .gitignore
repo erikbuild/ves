@@ -1,0 +1,3 @@
+/reference do not add to git/
+.DS_Store
+__pycache__/

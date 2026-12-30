@@ -1,0 +1,74 @@
+.logic-tabs, .logic-footer { display: flex; flex: none; align-items: center; margin: 12px 9px 0 }
+.logic-tabs button { font-size: 14px; white-space: nowrap; box-shadow: inset 1px 1px white,inset -1px 0 #202020, inset -2px 0 var(--shade); padding: 7px 14px 8px; background: var(--face); border-radius: 3px 3px 0 0 }
+.logic-tabs [aria-pressed=true] { color: navy; font-weight: bold; margin: -3px 0 -2px; align-self: stretch; padding-bottom: 10px; z-index: 1 }
+.logic-footer { margin: 9px; gap: 7px }
+.logic-footer button:last-child { margin-left: auto }
+#schematic { flex: 1; min-height: 0; box-shadow: var(--raised); padding: 8px; margin: 0 7px; overflow: auto; container-type: inline-size }
+.diagram { height: 100%; min-height: 425px; display: grid; grid-template-columns: minmax(0,1fr) 31%; gap: 16px; padding: 5px }
+.circuit, .payload { background-color: #06142f; color: white; display: flex; flex-direction: column; min-width: 0; padding: 15px }
+.circuit { background-image: radial-gradient(#2f4365 .8px,transparent 1px); background-size: 12px 12px }
+.diagram-header { display: flex; align-items: center; justify-content: space-between; gap: 5px; flex-wrap: wrap; font: 14px 'Courier New',monospace }
+.diagram-header b { font-size: 17px; color: #fff }
+.diagram-header span, .diagram-hint, .payload code { color: #b5c6e5 }
+.diagram-hint { font-size: 13px; text-align: center }
+.blocks { flex: 1; position: relative; display: grid; grid-template-columns: repeat(3,1fr); grid-auto-rows: 1fr; align-items: center; justify-items: center; margin: 8px -10px }
+.blocks svg { position: absolute; inset: 0; width: 100%; height: 100%; fill: none; stroke: #668cbd; stroke-width: 2px; pointer-events: none }
+.blocks .selected { stroke: #65f0c6; stroke-dasharray: 9 4; stroke-width: 3px }
+.flow .selected { animation: current 1s linear infinite }
+@keyframes current { to { stroke-dashoffset: -26 } }
+@media(prefers-reduced-motion:reduce) { .flow .selected { animation: none } }
+.blocks button { display: grid; align-content: center; gap: 6px; width: 80%; min-height: 67px; box-shadow: 3px 3px #02091f; background: #112f56; color: #fff; border: 1px solid #7292c5; position: relative; font-size: clamp(12px,1.57cqw,16px); padding: 6px 1px }
+.blocks button span { color: #ffdd64; font: bold clamp(11px,1.5cqw,15px) "Courier New",monospace }
+.blocks button[aria-pressed=true] { border: 2px solid #78fadb; background: #0e4c56 }
+.blocks button:hover { background: #244573 }
+.probe { align-self: center; display: flex; flex-direction: column; gap: 12px; font-size: 14px; min-width: 0 }
+.probe .sample { padding: 5px; background: #151718; max-width: 320px; width: 100%; align-self: center }
+.sample canvas { width: 100%; display: block; image-rendering: pixelated }
+.probe h3 { margin: 2px 0 6px }
+.probe p { line-height: 1.45; margin: 0 0 13px }
+.probe button, .build-panel button { width: 100% }
+.programming { height: 100%; display: flex; flex-direction: column; gap: 12px; padding: 5px }
+.stages { display: grid; grid-template-columns: repeat(5,minmax(0,1fr)); gap: 17px }
+.stages button { position: relative; display: flex; flex-direction: column; align-items: flex-start; text-align: left; gap: 4px; padding: 10px 11px; background: #ececec; box-shadow: var(--raised); font-size: 15px }
+.stages span { color: #424242; font-size: 12px }
+.stages button:not(:last-child)::after { content: "▶"; position: absolute; color: #303030; font-size: 12px; top: 40%; right: -14px }
+.stages button[aria-pressed=true] { background: navy; color: white; box-shadow: var(--inset) }
+.stages button[aria-pressed=true] span { color: #dfedff }
+.stage-info { font-size: 14px; padding: 10px 13px; line-height: 1.5; min-height: 64px }
+.program-body { flex: 1; display: grid; grid-template-rows: minmax(0,1fr); grid-template-columns: minmax(0,1fr) 35%; gap: 16px; min-height: 356px }
+.payload { min-height: 0; gap: 14px; align-items: stretch }
+.payload canvas { image-rendering: pixelated; width: 100%; min-height: 0; height: 0; flex: 1 }
+.payload code { overflow-wrap: anywhere; font: 13px/1.35 "Courier New",monospace }
+.build-panel { display: flex; flex-direction: column; justify-content: center; gap: 11px; font-size: 14px }
+.build-panel dl { display: grid; grid-template-columns: auto 1fr; margin: 0 0 9px; gap: 7px }
+.build-panel dd { text-align: right; margin: 0; font: bold 14px/1.3 "Courier New",monospace; color: navy; overflow-wrap: anywhere }
+.build-panel small { font-size: 13px; line-height: 1.4; color: #383838 }
+.bar { background: #ddd; height: 23px; padding: 3px }
+.bar i { display: block; height: 100%; background: repeating-linear-gradient(90deg,navy 0 13px,transparent 13px 15px) }
+.build-progress { font: bold 14px/2.4 "Courier New",monospace; text-align: center }
+@container (max-width:760px) {
+  .diagram, .program-body { height: auto; grid-template-rows: auto; grid-template-columns: 1fr; padding: 0; gap: 10px }
+  .circuit { height: clamp(366px,80cqw,490px); padding: 10px }
+  .blocks { margin: 4px -7px }
+  .blocks button { min-height: 51px; width: 88%; font-size: clamp(10px,3.3cqw,14px) }
+  .blocks button span { font-size: clamp(9px,2.97cqw,13px) }
+  .diagram-header, .diagram-hint { font-size: 11px }
+  .diagram-header b { font-size: 13px }
+  .probe { display: grid; gap: 9px; grid-template-columns: 1fr 1.5fr }
+  .programming { height: auto; padding: 0 }
+  .stages { display: flex; flex-wrap: wrap; gap: 5px }
+  .stages button { font-size: 13px; padding: 7px; flex: auto }
+  .stages button::after { display: none }
+  .payload { height: 320px; padding: 10px }
+  .build-panel { padding-bottom: 8px }
+}
+@container (max-width:500px) {
+  .probe { display: flex; flex-direction: column-reverse }
+  .probe fieldset { width: 100% }
+}
+@media (max-width:515px) {
+  .logic-tabs { margin-inline: 3px }
+  .logic-tabs button { font-size: clamp(10px,3.32vw,14px); padding-inline: 7px; flex: auto }
+  #schematic { margin-inline: 1px; padding: 5px }
+  .logic-footer button.raised { font-size: 13px; padding-inline: 8px }
+}

@@ -1,0 +1,9 @@
+# Preserve the original bytes in the project archive on every platform.
+*.vhd -text
+*.coe -text
+*.ucf -text
+*.bit binary
+*.pdf binary
+README -text
+index.html text eol=lf linguist-generated=true
+viewer/*netlist.js linguist-generated=true

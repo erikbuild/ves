@@ -1,0 +1,73 @@
+/***********************************************
+ * "Video Effects Simulator"                   *
+ * Generates some fun sprite bouncing and      *
+ *   line/stripe effects.                      *
+ *                                             *
+ * Hardware: Digilent Nexys2 (Spartan 3E 500k) *
+ * Software: Xilinx ISE 12.3 & MATLAB R2010b   *
+ *                                             *
+ * (c) 2010 - Erik                             *
+ * Release under:                              *
+ *    Creative Commons Attribution             *
+ *    Non-commercial ShareAlike 3.0 License.   *
+ ***********************************************/
+
+Offline viewer
+==============
+
+Open index.html in a modern browser. The single HTML file includes both
+designs, the source browser, original bitstreams and the project report.
+It runs offline without installing anything or starting a server.
+
+Use Program to switch between the December 20 Video Effects Simulator
+and the December 13 Trollface screensaver. The latter was recovered from
+the ScreenSaver repository's trollface branch at 0dfaa55, with its
+200 x 175 sprite from MATLAB/trollface.coe.
+
+- Space pauses or resumes. Period advances one frame. R restarts from
+  power-on. The initial demo opens mid-run with the sprite in view.
+- In Video Effects, SW1 selects manual motion, SW2 selects solid color,
+  and SW7 holds reset. Arrow keys and BTN3 through BTN0 engage manual
+  mode. The button arrows follow the VHDL's relative motion after bounces.
+  The unassigned switches have no effect on video.
+- In Trollface, BTN3 resets the screensaver. The other controls, LEDs and
+  seven-segment display are disconnected in this design.
+- F toggles full screen, C opens the sources, and V opens FPGA View.
+  Select a block or an assigned pin to jump to its source line. Programming
+  can replay the actual configuration payload at an illustrative speed.
+  The replay is in file order and never accesses hardware.
+
+Implementation
+==============
+
+The browser evaluates two-state gate networks synthesized from the VHDL.
+It batches independent clocks, skips whole LFSR periods, and aligns button
+interrupts with bus polling so a click registers. The canvas draws active
+video from the registers and original RGB332 COE data. The one-tick
+unsigned underflow at an edge stays visible as 1023 in the counter readout
+while the displayed sprite remains at the edge. This model omits analog
+effects, raster blanking, propagation delays and button bounce.
+
+The logic diagrams show connectivity. The FG320 package sites come from
+the 2010 ISE pin report, with assignments from each design's UCF. The
+original report reverses SW1 and SW2 and lists 432 occupied slices. The
+viewer follows master.vhd and uses the final matching ISE 12.3 build's
+407 occupied slices. Both sources report 15 of 20 RAMB16 blocks used.
+
+Rebuilding
+==========
+
+Edit the files under viewer/ and run python3 tools/build.py to regenerate
+index.html. Packaging uses the Python standard library and an explicit
+list of archived files. The private reference directory is never read.
+
+After changing the VHDL logic, run python3 tools/synthesize.py first.
+The checked-in netlists were built with GHDL 6.1.0 and Yosys 0.72
+(yowasp-yosys also works). That script adapts vector widths and an
+integer comparison in temporary copies for GHDL and stubs the Xilinx
+ROM interface. The browser loads the ROM contents separately. Changes
+to the original timing, pin constraints or module hierarchy may require
+corresponding viewer edits.
+
+Run node --test tests/*.test.js to check the circuit traces and archive.
+The original credits and licenses in the supplied modules still apply.
